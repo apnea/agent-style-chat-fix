@@ -1,6 +1,7 @@
 import { Plugin } from "@opencode/plugin"
+import { execFile } from "node:child_process"
 import { existsSync } from "node:fs"
-import { appendFile, execFile as cbExecFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
+import { appendFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { mechanicalFix, parseMechanicalLevel, parsePluginOptions, signature, type MechanicalLevel } from "./lib.js"
@@ -34,7 +35,7 @@ function audit(bin: string, text: string): Promise<any | null> {
       .then(async (dir) => {
         const file = join(dir, "reply.md")
         await writeFile(file, text + "\n")
-        cbExecFile(bin, [...AUDIT_ARGS, file], { timeout: 30_000 }, async (err, stdout) => {
+        execFile(bin, [...AUDIT_ARGS, file], { timeout: 30_000 }, async (err, stdout) => {
           await rm(dir, { recursive: true, force: true }).catch(() => {})
           if (err) return resolve(null)
           try {
