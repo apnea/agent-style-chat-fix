@@ -1,0 +1,19 @@
+{
+  "name": "agent-style-chat-fix",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: audits the agent's chat replies with agent-style and posts style-corrected versions",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "latest",
+    "agent-style": "latest"
+  }
+}
